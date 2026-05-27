@@ -1,0 +1,47 @@
+<ion-content fullscreen class="welcome-content">
+  <!-- Animated background blobs -->
+  <div class="bg-blob blob-1"></div>
+  <div class="bg-blob blob-2"></div>
+  <div class="bg-blob blob-3"></div>
+
+  <div class="welcome-wrapper">
+
+    <!-- Logo -->
+    <div class="logo-section">
+      <div class="logo-icon">
+        <ion-icon name="flash" class="logo-flash"></ion-icon>
+      </div>
+      <h1 class="app-name">SocialHub</h1>
+      <p class="app-tagline">Connect. Share. Vibe. 🔥</p>
+    </div>
+
+    <!-- Feature pills -->
+    <div class="features-row scroll-x">
+      <div class="feature-pill">
+        <ion-icon name="people-outline"></ion-icon> Follow Friends
+      </div>
+      <div class="feature-pill">
+        <ion-icon name="heart-outline"></ion-icon> Like & Comment
+      </div>
+      <div class="feature-pill">
+        <ion-icon name="sparkles-outline"></ion-icon> Explore Vibes
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="cta-section">
+      <ion-button expand="block" class="btn-gradient cta-btn" routerLink="/register">
+        Get Started — It's Free
+        <ion-icon slot="end" name="arrow-forward-outline"></ion-icon>
+      </ion-button>
+
+      <ion-button expand="block" fill="outline" class="login-btn" routerLink="/login">
+        Already have an account? Sign In
+      </ion-button>
+    </div>
+
+    <p class="terms-text">
+      By continuing you agree to our <span class="link-text">Terms</span> &amp; <span class="link-text">Privacy Policy</span>
+    </p>
+  </div>
+</ion-content>

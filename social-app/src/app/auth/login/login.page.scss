@@ -1,0 +1,149 @@
+.auth-content { --background: #0A0A0F; }
+
+.bg-blob.blob-top {
+  position: absolute;
+  width: 300px; height: 300px;
+  border-radius: 50%;
+  background: #7C3AED;
+  filter: blur(90px);
+  opacity: 0.15;
+  top: -80px; right: -60px;
+}
+
+.auth-wrapper {
+  position: relative;
+  z-index: 10;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 0 0 40px;
+}
+
+.auth-header {
+  padding: 12px 8px 0;
+}
+
+.back-btn {
+  --color: var(--sh-text-dim);
+  font-size: 1.3rem;
+}
+
+.auth-body {
+  flex: 1;
+  padding: 16px 24px 0;
+}
+
+.auth-title {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--ion-text-color);
+  margin: 8px 0 6px;
+  letter-spacing: -0.5px;
+}
+
+.auth-subtitle {
+  color: var(--sh-text-muted);
+  font-size: 0.95rem;
+  margin: 0 0 32px;
+}
+
+// ─── Inputs ──────────────────────────────────────────────────────────────────
+.input-group {
+  margin-bottom: 16px;
+}
+
+.input-label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--sh-text-dim);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: var(--sh-surface);
+  border: 1px solid var(--sh-border);
+  border-radius: 14px;
+  padding: 0 14px;
+  transition: border-color 0.2s;
+
+  &:focus-within {
+    border-color: var(--ion-color-primary);
+    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15);
+  }
+}
+
+.input-icon {
+  color: var(--sh-text-muted);
+  font-size: 18px;
+  margin-right: 10px;
+  flex-shrink: 0;
+}
+
+.eye-icon {
+  color: var(--sh-text-muted);
+  font-size: 18px;
+  cursor: pointer;
+  flex-shrink: 0;
+  padding: 4px;
+}
+
+.sh-input {
+  --background: transparent !important;
+  --border-width: 0 !important;
+  --padding-start: 0;
+  --padding-end: 0;
+  border: none !important;
+  flex: 1;
+  font-size: 0.95rem;
+  min-height: 48px;
+}
+
+.field-error {
+  font-size: 0.75rem;
+  color: var(--ion-color-danger);
+  margin-top: 4px;
+  padding-left: 4px;
+}
+
+// ─── Submit ──────────────────────────────────────────────────────────────────
+.submit-btn {
+  height: 54px;
+  font-size: 1rem;
+  font-weight: 700;
+  margin-top: 24px;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0;
+  color: var(--sh-text-muted);
+  font-size: 0.8rem;
+
+  &::before, &::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--sh-border);
+  }
+}
+
+.switch-auth {
+  text-align: center;
+  color: var(--sh-text-dim);
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.link-text {
+  color: var(--ion-color-primary);
+  font-weight: 700;
+  cursor: pointer;
+}

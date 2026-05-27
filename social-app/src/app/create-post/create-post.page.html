@@ -1,0 +1,80 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button fill="clear" routerLink="/tabs/home">
+        <ion-icon slot="icon-only" name="close-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title class="create-title">New Post</ion-title>
+    <ion-buttons slot="end">
+      <ion-button class="post-btn btn-gradient" (click)="submit()" [disabled]="!form || form.invalid">
+        Share
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="create-wrapper" *ngIf="form">
+
+    <!-- User row -->
+    <div class="author-row">
+      <ion-avatar class="author-avatar">
+        <span>{{ username.slice(0, 2).toUpperCase() }}</span>
+      </ion-avatar>
+      <div class="author-info">
+        <span class="author-name">{{ username }}</span>
+
+        <!-- Privacy picker -->
+        <div class="privacy-picker">
+          <button *ngFor="let opt of privacyOptions"
+                  class="privacy-opt"
+                  [class.selected]="selectedPrivacy === opt.value"
+                  (click)="selectedPrivacy = opt.value">
+            <ion-icon [name]="opt.icon"></ion-icon>
+            {{ opt.label }}
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Text area -->
+    <form [formGroup]="form">
+      <ion-textarea
+        formControlName="content"
+        placeholder="What's on your mind? Share your vibe... ✨"
+        class="post-textarea"
+        [autoGrow]="true"
+        rows="6">
+      </ion-textarea>
+
+      <!-- Image URL (simple for now) -->
+      <div class="img-input-row" *ngIf="form.get('imageUrl')?.value || false">
+        <div class="input-wrap">
+          <ion-icon name="image-outline" class="input-icon"></ion-icon>
+          <ion-input formControlName="imageUrl" placeholder="Paste image URL…" class="sh-input"></ion-input>
+        </div>
+      </div>
+
+    </form>
+
+    <!-- Char counter -->
+    <div class="char-counter" [class.over]="charCount > 1800">
+      {{ charCount }} / 2000
+    </div>
+
+    <!-- Toolbar -->
+    <div class="compose-toolbar">
+      <ion-button fill="clear" class="compose-action" (click)="form.get('imageUrl')?.setValue('')">
+        <ion-icon slot="icon-only" name="image-outline"></ion-icon>
+      </ion-button>
+      <ion-button fill="clear" class="compose-action">
+        <ion-icon slot="icon-only" name="happy-outline"></ion-icon>
+      </ion-button>
+      <ion-button fill="clear" class="compose-action">
+        <ion-icon slot="icon-only" name="location-outline"></ion-icon>
+      </ion-button>
+    </div>
+
+  </div>
+</ion-content>

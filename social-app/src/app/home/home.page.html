@@ -1,0 +1,62 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-title class="home-title">
+      <span class="text-gradient">SocialHub</span>
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-button fill="clear" routerLink="/tabs/search">
+        <ion-icon slot="icon-only" name="search-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+
+  <ion-refresher slot="fixed" (ionRefresh)="loadFeed($event)">
+    <ion-refresher-content
+      pullingIcon="chevron-down-circle-outline"
+      pullingText="Pull to refresh"
+      refreshingSpinner="crescent">
+    </ion-refresher-content>
+  </ion-refresher>
+
+  <!-- Skeleton loading -->
+  <ng-container *ngIf="loading">
+    <div class="post-skeleton" *ngFor="let i of [1,2,3]">
+      <div class="skel-header">
+        <div class="skeleton skel-avatar"></div>
+        <div class="skel-lines">
+          <div class="skeleton skel-line skel-name"></div>
+          <div class="skeleton skel-line skel-time"></div>
+        </div>
+      </div>
+      <div class="skeleton skel-body"></div>
+    </div>
+  </ng-container>
+
+  <!-- Empty state -->
+  <div class="empty-state" *ngIf="!loading && posts.length === 0">
+    <ion-icon name="people-outline" class="empty-icon"></ion-icon>
+    <h3>Your feed is empty</h3>
+    <p>Follow people to see their posts here</p>
+    <ion-button class="btn-gradient" routerLink="/tabs/search">
+      Discover People
+      <ion-icon slot="end" name="search-outline"></ion-icon>
+    </ion-button>
+  </div>
+
+  <!-- Feed -->
+  <div class="feed-container" *ngIf="!loading && posts.length > 0">
+    <app-post-card
+      *ngFor="let post of posts; trackBy: trackById"
+      [post]="post"
+      [currentUserId]="currentUserId ?? undefined"
+      (likeToggled)="onLikeToggled($event)"
+      (commentClick)="goToPost($event)"
+      (deleteClick)="confirmDelete($event)"
+      (userClick)="goToProfile($event)">
+    </app-post-card>
+  </div>
+
+</ion-content>

@@ -1,0 +1,24 @@
+// Centre "Create" tab gets a gradient floating button
+.create-tab {
+  --color: transparent;
+  --color-selected: transparent;
+  padding-top: 0 !important;
+  position: relative;
+}
+
+.create-btn-wrap {
+  width: 52px;
+  height: 52px;
+  background: var(--sh-gradient-primary);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: -12px;
+  box-shadow: 0 6px 24px rgba(124, 58, 237, 0.5);
+
+  ion-icon {
+    font-size: 28px;
+    color: white;
+  }
+}

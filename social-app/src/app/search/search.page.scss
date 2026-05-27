@@ -1,0 +1,53 @@
+.sh-searchbar {
+  --background:         var(--sh-surface);
+  --border-radius:      14px;
+  --placeholder-color:  var(--sh-text-muted);
+  --icon-color:         var(--sh-text-muted);
+  --color:              var(--ion-text-color);
+  --box-shadow:         none;
+  padding: 8px 12px;
+}
+
+.search-wrapper { padding: 8px 0 80px; }
+
+.spinner-wrap {
+  display: flex; justify-content: center; padding: 32px 0;
+}
+
+.results-list { background: transparent !important; }
+
+.user-item {
+  --background: var(--sh-surface);
+  --border-radius: 14px;
+  margin: 4px 14px;
+  border: 1px solid var(--sh-border);
+  border-radius: 14px;
+}
+
+.result-avatar {
+  width: 44px; height: 44px;
+  background: var(--sh-gradient-primary);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  span { color: white; font-weight: 700; font-size: 0.9rem; }
+}
+
+.result-username { font-weight: 700; color: var(--ion-text-color); font-size: 0.92rem; }
+.result-bio      { color: var(--sh-text-muted); font-size: 0.78rem; }
+
+.follower-badge {
+  --background: var(--sh-surface-2);
+  --color: var(--sh-text-dim);
+  font-size: 0.7rem;
+  border-radius: 8px;
+  padding: 4px 8px;
+}
+
+.empty-state, .search-prompt {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 8px; padding: 60px 32px; color: var(--sh-text-muted);
+  text-align: center;
+
+  ion-icon { font-size: 48px; color: var(--sh-border); }
+  p { font-size: 0.9rem; margin: 0; }
+}

@@ -1,0 +1,72 @@
+<ion-content fullscreen class="auth-content">
+  <div class="bg-blob blob-top"></div>
+
+  <div class="auth-wrapper">
+
+    <!-- Back + header -->
+    <div class="auth-header">
+      <ion-button fill="clear" routerLink="/welcome" class="back-btn">
+        <ion-icon slot="icon-only" name="arrow-back-outline"></ion-icon>
+      </ion-button>
+    </div>
+
+    <div class="auth-body">
+      <h2 class="auth-title">Welcome back 👋</h2>
+      <p class="auth-subtitle">Sign in to catch up with your crew</p>
+
+      <form [formGroup]="form" (ngSubmit)="submit()">
+
+        <div class="input-group">
+          <label class="input-label">Username or Email</label>
+          <div class="input-wrap">
+            <ion-icon name="person-outline" class="input-icon"></ion-icon>
+            <ion-input
+              formControlName="usernameOrEmail"
+              placeholder="your_username or email"
+              autocomplete="username"
+              class="sh-input">
+            </ion-input>
+          </div>
+          <div class="field-error" *ngIf="form.get('usernameOrEmail')?.touched && form.get('usernameOrEmail')?.invalid">
+            This field is required
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label class="input-label">Password</label>
+          <div class="input-wrap">
+            <ion-icon name="lock-closed-outline" class="input-icon"></ion-icon>
+            <ion-input
+              formControlName="password"
+              [type]="showPassword ? 'text' : 'password'"
+              placeholder="••••••••"
+              autocomplete="current-password"
+              class="sh-input">
+            </ion-input>
+            <ion-icon
+              [name]="showPassword ? 'eye-off-outline' : 'eye-outline'"
+              class="eye-icon"
+              (click)="showPassword = !showPassword">
+            </ion-icon>
+          </div>
+          <div class="field-error" *ngIf="form.get('password')?.touched && form.get('password')?.invalid">
+            Password must be at least 8 characters
+          </div>
+        </div>
+
+        <ion-button expand="block" type="submit" class="btn-gradient submit-btn">
+          Sign In
+        </ion-button>
+
+      </form>
+
+      <div class="divider"><span>or</span></div>
+
+      <p class="switch-auth">
+        Don't have an account?
+        <span class="link-text" routerLink="/register">Sign Up Free</span>
+      </p>
+    </div>
+
+  </div>
+</ion-content>

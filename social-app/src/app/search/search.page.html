@@ -1,0 +1,51 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-searchbar
+      [(ngModel)]="query"
+      (ionInput)="onInput()"
+      placeholder="Search people…"
+      class="sh-searchbar"
+      animated="true"
+      debounce="0">
+    </ion-searchbar>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="search-wrapper">
+
+    <!-- Spinner -->
+    <div class="spinner-wrap" *ngIf="searching">
+      <ion-spinner name="crescent" color="primary"></ion-spinner>
+    </div>
+
+    <!-- Results -->
+    <ion-list *ngIf="!searching && results.length > 0" lines="none" class="results-list">
+      <ion-item *ngFor="let user of results" class="user-item" (click)="goToProfile(user)" button detail="false">
+        <ion-avatar slot="start" class="result-avatar">
+          <span>{{ getInitials(user.username) }}</span>
+        </ion-avatar>
+        <ion-label>
+          <h3 class="result-username">{{ user.username }}</h3>
+          <p class="result-bio">{{ user.bio || 'No bio yet' }}</p>
+        </ion-label>
+        <ion-badge slot="end" class="follower-badge">
+          {{ user.followersCount }} followers
+        </ion-badge>
+      </ion-item>
+    </ion-list>
+
+    <!-- Empty -->
+    <div class="empty-state" *ngIf="!searching && searched && results.length === 0">
+      <ion-icon name="sad-outline"></ion-icon>
+      <p>No users found for "{{ query }}"</p>
+    </div>
+
+    <!-- Prompt -->
+    <div class="search-prompt" *ngIf="!searching && !searched">
+      <ion-icon name="search-outline"></ion-icon>
+      <p>Find your friends and creators</p>
+    </div>
+
+  </div>
+</ion-content>

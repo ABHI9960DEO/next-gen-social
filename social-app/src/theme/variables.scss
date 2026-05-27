@@ -1,0 +1,96 @@
+// SocialHub — Youth-focused dark theme with vibrant gradient palette
+
+// ─── Ionic colour tokens ────────────────────────────────────────────────────
+:root {
+  // Primary: deep violet
+  --ion-color-primary:         #7C3AED;
+  --ion-color-primary-rgb:     124, 58, 237;
+  --ion-color-primary-contrast: #FFFFFF;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade:   #6D33D1;
+  --ion-color-primary-tint:    #894EEF;
+
+  // Secondary: hot pink / magenta
+  --ion-color-secondary:       #EC4899;
+  --ion-color-secondary-rgb:   236, 72, 153;
+  --ion-color-secondary-contrast: #FFFFFF;
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+  --ion-color-secondary-shade: #D04188;
+  --ion-color-secondary-tint:  #EE5AA3;
+
+  // Tertiary: cyan accent
+  --ion-color-tertiary:        #06B6D4;
+  --ion-color-tertiary-rgb:    6, 182, 212;
+  --ion-color-tertiary-contrast: #FFFFFF;
+  --ion-color-tertiary-shade:  #059DB8;
+  --ion-color-tertiary-tint:   #1FBDDA;
+
+  --ion-color-success:         #10B981;
+  --ion-color-warning:         #F59E0B;
+  --ion-color-danger:          #EF4444;
+  --ion-color-dark:            #0A0A0F;
+  --ion-color-medium:          #6B7280;
+  --ion-color-light:           #F3F4F6;
+
+  // ─── Dark canvas ────────────────────────────────────────────────────────
+  --ion-background-color:           #0A0A0F;
+  --ion-background-color-rgb:       10, 10, 15;
+  --ion-text-color:                 #F9FAFB;
+  --ion-text-color-rgb:             249, 250, 251;
+
+  --ion-card-background:            #14141F;
+  --ion-item-background:            #14141F;
+  --ion-toolbar-background:         #0D0D18;
+  --ion-tab-bar-background:         #0D0D18;
+  --ion-tab-bar-border-color:       #1E1E32;
+  --ion-border-color:               #1E1E32;
+
+  // ─── Custom design tokens ───────────────────────────────────────────────
+  --sh-surface:              #14141F;
+  --sh-surface-2:            #1A1A2E;
+  --sh-border:               #252540;
+  --sh-text-muted:           #6B7280;
+  --sh-text-dim:             #9CA3AF;
+
+  // Gradient definitions
+  --sh-gradient-primary:    linear-gradient(135deg, #7C3AED 0%, #EC4899 100%);
+  --sh-gradient-card:       linear-gradient(135deg, #14141F 0%, #1A1A2E 100%);
+  --sh-gradient-glow:       linear-gradient(135deg, rgba(124,58,237,0.3) 0%, rgba(236,72,153,0.3) 100%);
+
+  // Avatar ring gradient (like Instagram stories)
+  --sh-story-ring:          linear-gradient(45deg, #F59E0B, #EC4899, #7C3AED, #06B6D4);
+
+  // Typography
+  --ion-font-family:        'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+// ─── Shared surface utility ─────────────────────────────────────────────────
+.sh-card {
+  background: var(--sh-surface) !important;
+  border: 1px solid var(--sh-border);
+  border-radius: 16px;
+}
+
+// ─── Gradient button ────────────────────────────────────────────────────────
+.btn-gradient {
+  --background:         var(--sh-gradient-primary);
+  --background-hover:   var(--sh-gradient-primary);
+  --background-activated: var(--sh-gradient-primary);
+  --border-radius:      12px;
+  --box-shadow:         0 8px 32px rgba(124, 58, 237, 0.4);
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+// ─── Story ring avatar ──────────────────────────────────────────────────────
+.story-ring {
+  padding: 3px;
+  background: var(--sh-story-ring);
+  border-radius: 50%;
+  display: inline-flex;
+
+  img, ion-avatar {
+    border: 2px solid var(--sh-surface);
+    border-radius: 50%;
+  }
+}

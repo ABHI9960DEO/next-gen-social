@@ -1,0 +1,138 @@
+@import "@ionic/angular/css/core.css";
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+// ─── Global resets & utilities ───────────────────────────────────────────────
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+ion-content {
+  --background: var(--ion-background-color);
+}
+
+ion-toolbar {
+  --background: var(--ion-toolbar-background);
+  --border-width: 0 !important;
+  --border-color: transparent;
+}
+
+ion-tab-bar {
+  border-top: 1px solid var(--ion-tab-bar-border-color);
+  --background: var(--ion-tab-bar-background);
+  height: 64px;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+ion-tab-button {
+  --color:         var(--sh-text-muted);
+  --color-selected: var(--ion-color-primary);
+  --padding-top:   8px;
+
+  &.tab-selected ion-icon {
+    filter: drop-shadow(0 0 6px rgba(124, 58, 237, 0.7));
+  }
+}
+
+ion-card {
+  background: var(--sh-surface) !important;
+  border: 1px solid var(--sh-border);
+  border-radius: 16px;
+  margin: 8px 0;
+  box-shadow: none;
+}
+
+ion-button {
+  --border-radius: 12px;
+  font-weight: 600;
+}
+
+// ─── Input styling ───────────────────────────────────────────────────────────
+ion-input, ion-textarea {
+  --background:      var(--sh-surface-2);
+  --color:           var(--ion-text-color);
+  --placeholder-color: var(--sh-text-muted);
+  --border-radius:   12px;
+  --padding-start:   16px;
+  --padding-end:     16px;
+  border: 1px solid var(--sh-border);
+  border-radius: 12px;
+  margin: 6px 0;
+}
+
+// ─── Avatar sizes ────────────────────────────────────────────────────────────
+.avatar-sm  { width: 32px;  height: 32px;  }
+.avatar-md  { width: 44px;  height: 44px;  }
+.avatar-lg  { width: 80px;  height: 80px;  }
+.avatar-xl  { width: 100px; height: 100px; }
+
+ion-avatar {
+  background: var(--sh-gradient-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+// ─── Typography helpers ──────────────────────────────────────────────────────
+.text-gradient {
+  background: var(--sh-gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-muted   { color: var(--sh-text-muted); }
+.text-dim     { color: var(--sh-text-dim); }
+.font-bold    { font-weight: 700; }
+.font-semi    { font-weight: 600; }
+
+// ─── Utility ─────────────────────────────────────────────────────────────────
+.full-width    { width: 100%; }
+.flex-center   { display: flex; align-items: center; justify-content: center; }
+.flex-between  { display: flex; align-items: center; justify-content: space-between; }
+
+// Hide scrollbars on horizontal scroll containers
+.scroll-x {
+  display: flex;
+  overflow-x: auto;
+  gap: 12px;
+  padding: 4px 0 8px;
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+// ─── Pulse animation for like ─────────────────────────────────────────────
+@keyframes pulse-heart {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.4); }
+  100% { transform: scale(1); }
+}
+
+.pulse-heart {
+  animation: pulse-heart 0.3s ease;
+}
+
+// ─── Loading skeleton shimmer ─────────────────────────────────────────────
+@keyframes shimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, var(--sh-surface) 25%, var(--sh-surface-2) 50%, var(--sh-surface) 75%);
+  background-size: 800px 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 8px;
+}

@@ -1,0 +1,114 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start" *ngIf="!isOwnProfile">
+      <ion-button fill="clear" (click)="goBack()">
+        <ion-icon slot="icon-only" name="arrow-back-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>{{ profile?.username ?? 'Profile' }}</ion-title>
+    <ion-buttons slot="end" *ngIf="isOwnProfile">
+      <ion-button fill="clear" (click)="logout()">
+        <ion-icon slot="icon-only" name="log-out-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+
+  <!-- Skeleton -->
+  <ng-container *ngIf="loading">
+    <div class="profile-skeleton">
+      <div class="skeleton skel-header-img"></div>
+      <div class="profile-info-skeleton">
+        <div class="skeleton skel-avatar-big"></div>
+        <div class="skeleton skel-name-big"></div>
+        <div class="skeleton skel-bio"></div>
+      </div>
+    </div>
+  </ng-container>
+
+  <ng-container *ngIf="!loading && profile">
+
+    <!-- Header gradient banner -->
+    <div class="profile-banner"></div>
+
+    <!-- Profile info -->
+    <div class="profile-section">
+
+      <div class="avatar-wrap story-ring">
+        <ion-avatar class="profile-avatar">
+          <span>{{ getInitials(profile.username) }}</span>
+        </ion-avatar>
+      </div>
+
+      <h2 class="profile-username">{{ profile.username }}</h2>
+      <p class="profile-bio" *ngIf="profile.bio">{{ profile.bio }}</p>
+      <p class="profile-bio text-muted" *ngIf="!profile.bio">No bio yet</p>
+
+      <!-- Stats -->
+      <div class="stats-row">
+        <div class="stat">
+          <span class="stat-val">{{ profile.postsCount }}</span>
+          <span class="stat-lbl">Posts</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-val">{{ profile.followersCount }}</span>
+          <span class="stat-lbl">Followers</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-val">{{ profile.followingCount }}</span>
+          <span class="stat-lbl">Following</span>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="action-row">
+        <ng-container *ngIf="isOwnProfile">
+          <ion-button expand="block" fill="outline" class="edit-btn">
+            <ion-icon slot="start" name="create-outline"></ion-icon>
+            Edit Profile
+          </ion-button>
+        </ng-container>
+        <ng-container *ngIf="!isOwnProfile">
+          <ion-button expand="block"
+                      [class.btn-gradient]="!profile.following"
+                      [fill]="profile.following ? 'outline' : 'solid'"
+                      (click)="toggleFollow()"
+                      [disabled]="followLoading">
+            <ion-spinner *ngIf="followLoading" name="crescent" slot="start"></ion-spinner>
+            {{ profile.following ? 'Following' : 'Follow' }}
+          </ion-button>
+        </ng-container>
+      </div>
+    </div>
+
+    <!-- Posts grid -->
+    <div class="posts-section">
+      <div class="section-label">
+        <ion-icon name="grid-outline"></ion-icon> Posts
+      </div>
+
+      <div class="posts-grid" *ngIf="posts.length > 0">
+        <div class="grid-item" *ngFor="let post of posts" (click)="goToPost(post)">
+          <img *ngIf="post.imageUrl" [src]="post.imageUrl" class="grid-img" alt="" />
+          <div *ngIf="!post.imageUrl" class="grid-text-post">
+            <p>{{ post.content | slice:0:60 }}{{ post.content.length > 60 ? '…' : '' }}</p>
+          </div>
+          <div class="grid-overlay">
+            <span><ion-icon name="heart"></ion-icon> {{ post.likesCount }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="empty-posts" *ngIf="posts.length === 0">
+        <ion-icon name="camera-outline"></ion-icon>
+        <p>No posts yet</p>
+      </div>
+    </div>
+
+  </ng-container>
+
+</ion-content>

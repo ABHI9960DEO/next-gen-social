@@ -1,0 +1,115 @@
+<ion-content fullscreen class="auth-content">
+  <div class="bg-blob blob-br"></div>
+
+  <div class="auth-wrapper">
+
+    <div class="auth-header">
+      <ion-button fill="clear" (click)="step > 1 ? step = 1 : null" [routerLink]="step === 1 ? '/welcome' : null" class="back-btn">
+        <ion-icon slot="icon-only" name="arrow-back-outline"></ion-icon>
+      </ion-button>
+      <!-- Step indicator -->
+      <div class="step-dots">
+        <div class="dot" [class.active]="step >= 1"></div>
+        <div class="dot" [class.active]="step >= 2"></div>
+      </div>
+    </div>
+
+    <div class="auth-body">
+      <h2 class="auth-title">
+        {{ step === 1 ? 'Create account ✨' : 'Secure it 🔐' }}
+      </h2>
+      <p class="auth-subtitle">
+        {{ step === 1 ? 'Join the community — free forever' : 'Set a strong password to protect your account' }}
+      </p>
+
+      <form [formGroup]="form">
+
+        <!-- ── Step 1: Identity ── -->
+        <ng-container *ngIf="step === 1">
+          <div class="input-group">
+            <label class="input-label">Username</label>
+            <div class="input-wrap">
+              <ion-icon name="at-outline" class="input-icon"></ion-icon>
+              <ion-input formControlName="username" placeholder="your_unique_name" class="sh-input"></ion-input>
+            </div>
+            <div class="field-error" *ngIf="form.get('username')?.touched && form.get('username')?.invalid">
+              Username must be 3–50 characters
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label class="input-label">Email</label>
+            <div class="input-wrap">
+              <ion-icon name="mail-outline" class="input-icon"></ion-icon>
+              <ion-input formControlName="email" type="email" placeholder="you@example.com" class="sh-input"></ion-input>
+            </div>
+            <div class="field-error" *ngIf="form.get('email')?.touched && form.get('email')?.invalid">
+              Enter a valid email
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label class="input-label">Phone <span class="optional">(optional)</span></label>
+            <div class="input-wrap">
+              <ion-icon name="call-outline" class="input-icon"></ion-icon>
+              <ion-input formControlName="phoneNumber" type="tel" placeholder="+1 234 567 8900" class="sh-input"></ion-input>
+            </div>
+          </div>
+
+          <ion-button expand="block" class="btn-gradient submit-btn" (click)="nextStep()">
+            Continue <ion-icon slot="end" name="arrow-forward-outline"></ion-icon>
+          </ion-button>
+        </ng-container>
+
+        <!-- ── Step 2: Password ── -->
+        <ng-container *ngIf="step === 2">
+          <div class="input-group">
+            <label class="input-label">Password</label>
+            <div class="input-wrap">
+              <ion-icon name="lock-closed-outline" class="input-icon"></ion-icon>
+              <ion-input formControlName="password" [type]="showPassword ? 'text' : 'password'"
+                         placeholder="Min 8 characters" class="sh-input"></ion-input>
+              <ion-icon [name]="showPassword ? 'eye-off-outline' : 'eye-outline'"
+                        class="eye-icon" (click)="showPassword = !showPassword"></ion-icon>
+            </div>
+            <div class="field-error" *ngIf="form.get('password')?.touched && form.get('password')?.invalid">
+              Password must be at least 8 characters
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label class="input-label">Confirm Password</label>
+            <div class="input-wrap">
+              <ion-icon name="lock-closed-outline" class="input-icon"></ion-icon>
+              <ion-input formControlName="confirmPassword" [type]="showConfirmPassword ? 'text' : 'password'"
+                         placeholder="Re-enter password" class="sh-input"></ion-input>
+              <ion-icon [name]="showConfirmPassword ? 'eye-off-outline' : 'eye-outline'"
+                        class="eye-icon" (click)="showConfirmPassword = !showConfirmPassword"></ion-icon>
+            </div>
+            <div class="field-error" *ngIf="form.hasError('mismatch') && form.get('confirmPassword')?.touched">
+              Passwords don't match
+            </div>
+          </div>
+
+          <!-- Password strength hint -->
+          <div class="strength-hints" *ngIf="form.get('password')?.value?.length">
+            <div class="hint" [class.met]="form.get('password')!.value.length >= 8">
+              <ion-icon [name]="form.get('password')!.value.length >= 8 ? 'checkmark-circle' : 'ellipse-outline'"></ion-icon>
+              At least 8 characters
+            </div>
+          </div>
+
+          <ion-button expand="block" class="btn-gradient submit-btn" (click)="submit()">
+            Create My Account 🎉
+          </ion-button>
+        </ng-container>
+
+      </form>
+
+      <p class="switch-auth" *ngIf="step === 1">
+        Already have an account? <span class="link-text" routerLink="/login">Sign In</span>
+      </p>
+    </div>
+
+  </div>
+</ion-content>

@@ -1,0 +1,29 @@
+<ion-tabs>
+  <ion-router-outlet></ion-router-outlet>
+
+  <ion-tab-bar slot="bottom">
+
+    <ion-tab-button tab="home" href="/tabs/home">
+      <ion-icon name="home-outline" class="tab-icon"></ion-icon>
+      <ion-label>Home</ion-label>
+    </ion-tab-button>
+
+    <ion-tab-button tab="search" href="/tabs/search">
+      <ion-icon name="search-outline" class="tab-icon"></ion-icon>
+      <ion-label>Search</ion-label>
+    </ion-tab-button>
+
+    <!-- Centre create button -->
+    <ion-tab-button tab="create" href="/tabs/create" class="create-tab">
+      <div class="create-btn-wrap">
+        <ion-icon name="add-outline"></ion-icon>
+      </div>
+    </ion-tab-button>
+
+    <ion-tab-button tab="profile" href="/tabs/profile">
+      <ion-icon name="person-outline" class="tab-icon"></ion-icon>
+      <ion-label>Profile</ion-label>
+    </ion-tab-button>
+
+  </ion-tab-bar>
+</ion-tabs>

@@ -1,0 +1,105 @@
+.post-card {
+  background: var(--sh-surface) !important;
+  border: 1px solid var(--sh-border);
+  border-radius: 20px !important;
+  margin: 0 0 12px;
+  overflow: hidden;
+  box-shadow: none !important;
+}
+
+.post-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 14px 0;
+  cursor: pointer;
+
+  ion-avatar {
+    background: var(--sh-gradient-primary);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.85rem; font-weight: 700; color: white;
+    flex-shrink: 0; min-width: 40px; min-height: 40px;
+    border-radius: 50%;
+    span { color: white; }
+  }
+}
+
+.post-meta {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.post-username {
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--ion-text-color);
+}
+
+.post-time {
+  font-size: 0.75rem;
+  color: var(--sh-text-muted);
+}
+
+.more-btn {
+  --padding-start: 8px;
+  --padding-end: 8px;
+  height: 32px;
+  margin-left: auto;
+}
+
+.post-body {
+  padding: 10px 14px 0;
+}
+
+.post-text {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--ion-text-color);
+  margin: 0 0 10px;
+  white-space: pre-wrap;
+}
+
+.post-image {
+  width: 100%;
+  max-height: 320px;
+  object-fit: cover;
+  border-radius: 12px;
+  display: block;
+  margin-bottom: 4px;
+}
+
+// ─── Actions ──────────────────────────────────────────────────────────────────
+.post-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 10px 12px;
+}
+
+.action-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px 10px;
+  border-radius: 999px;
+  color: var(--sh-text-dim);
+  font-size: 0.85rem;
+  transition: all 0.2s;
+
+  ion-icon { font-size: 20px; }
+
+  &:hover, &:active {
+    background: var(--sh-surface-2);
+  }
+}
+
+.like-btn.liked {
+  color: #EC4899;
+  ion-icon { color: #EC4899; }
+}
+
+.share-btn { margin-left: auto; }

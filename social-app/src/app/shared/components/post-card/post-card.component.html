@@ -1,0 +1,43 @@
+<ion-card class="post-card">
+
+  <!-- Header -->
+  <div class="post-header" (click)="userClick.emit(post)">
+    <ion-avatar class="avatar-md">
+      <span>{{ getInitials(post.username) }}</span>
+    </ion-avatar>
+    <div class="post-meta">
+      <span class="post-username">{{ post.username }}</span>
+      <span class="post-time text-muted">{{ timeAgo(post.createdAt) }}</span>
+    </div>
+    <ion-button *ngIf="isOwnPost" fill="clear" class="more-btn" (click)="$event.stopPropagation(); deleteClick.emit(post)">
+      <ion-icon slot="icon-only" name="trash-outline" color="danger"></ion-icon>
+    </ion-button>
+  </div>
+
+  <!-- Content -->
+  <div class="post-body">
+    <p class="post-text">{{ post.content }}</p>
+    <img *ngIf="post.imageUrl" [src]="post.imageUrl" class="post-image" alt="Post image" />
+  </div>
+
+  <!-- Actions -->
+  <div class="post-actions">
+    <button class="action-btn like-btn" (click)="onLike()" [class.liked]="post.likedByMe">
+      <ion-icon
+        [name]="post.likedByMe ? 'heart' : 'heart-outline'"
+        [class.pulse-heart]="likeAnimating">
+      </ion-icon>
+      <span>{{ post.likesCount }}</span>
+    </button>
+
+    <button class="action-btn" (click)="commentClick.emit(post)">
+      <ion-icon name="chatbubble-outline"></ion-icon>
+      <span>{{ post.commentsCount }}</span>
+    </button>
+
+    <button class="action-btn share-btn">
+      <ion-icon name="paper-plane-outline"></ion-icon>
+    </button>
+  </div>
+
+</ion-card>

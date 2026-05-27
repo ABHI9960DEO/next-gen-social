@@ -1,0 +1,80 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button fill="clear" (click)="goBack()">
+        <ion-icon slot="icon-only" name="arrow-back-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Post</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" [scrollEvents]="true">
+  <div class="detail-wrapper">
+
+    <!-- Post card -->
+    <app-post-card
+      *ngIf="post"
+      [post]="post"
+      [currentUserId]="currentUserId ?? undefined"
+      (likeToggled)="onLikeToggled($event)">
+    </app-post-card>
+
+    <!-- Comments section -->
+    <div class="comments-section">
+      <h4 class="comments-heading">
+        Comments
+        <span class="comment-count">{{ post?.commentsCount ?? 0 }}</span>
+      </h4>
+
+      <div *ngIf="comments.length === 0" class="no-comments">
+        <ion-icon name="chatbubble-outline"></ion-icon>
+        <p>Be the first to comment!</p>
+      </div>
+
+      <div class="comment-item" *ngFor="let c of comments">
+        <ion-avatar class="comment-avatar">
+          <span>{{ getInitials(c.username) }}</span>
+        </ion-avatar>
+        <div class="comment-body">
+          <div class="comment-header-row">
+            <span class="comment-user">{{ c.username }}</span>
+            <span class="comment-time text-muted">{{ timeAgo(c.createdAt) }}</span>
+            <ion-button
+              *ngIf="c.userId === currentUserId"
+              fill="clear" class="del-comment-btn"
+              (click)="deleteComment(c)">
+              <ion-icon slot="icon-only" name="trash-outline" color="danger" style="font-size:14px;"></ion-icon>
+            </ion-button>
+          </div>
+          <p class="comment-text">{{ c.content }}</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</ion-content>
+
+<!-- Comment input bar -->
+<ion-footer class="ion-no-border comment-footer">
+  <div class="comment-input-bar">
+    <ion-avatar class="input-avatar">
+      <span>ME</span>
+    </ion-avatar>
+    <div class="comment-input-wrap">
+      <ion-input
+        [(ngModel)]="newComment"
+        placeholder="Add a comment…"
+        class="comment-input"
+        (keyup.enter)="sendComment()">
+      </ion-input>
+    </div>
+    <ion-button
+      fill="clear"
+      class="send-btn"
+      [disabled]="!newComment.trim() || submitting"
+      (click)="sendComment()">
+      <ion-icon slot="icon-only" name="send" [color]="newComment.trim() ? 'primary' : 'medium'"></ion-icon>
+    </ion-button>
+  </div>
+</ion-footer>
